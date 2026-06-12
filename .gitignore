@@ -1,0 +1,36 @@
+# ── Segreti / configurazione ──────────────────────────────
+.env
+**/.env
+# credenziali DB hardcoded
+agencies.hybridandgogsv.it/res/db.php
+
+# ── Log e file di debug ───────────────────────────────────
+*.log
+error_log
+**/error_log
+debug_notifiche.txt
+debug_*.log
+log_debug.txt
+notifiche.txt
+cron_scadenze_log.txt
+
+# ── Dati personali / GDPR (upload clienti, backup DB) ─────
+public_html/backup/
+public_html/public_html/backup/
+public_html/scadenze/*.json
+public_html/public_html/scadenze/*.json
+**/api/v1/uploads/
+api.hybridandgogsv.it/v1/uploads/
+agencies.hybridandgogsv.it/uploads/
+public_html/res/sinistri/
+public_html/public_html/res/sinistri/
+public_html/res/import_tmp/
+public_html/public_html/res/import_tmp/
+
+# ── Archivi e file pesanti non necessari ──────────────────
+Web.rar
+*.rar
+
+# ── Varie ─────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

@@ -1,0 +1,24 @@
+# RewriteEngine On
+
+# # Imposta la home predefinita
+# RewriteRule ^$ home.php [L]
+
+# # Reindirizza /home alla root (nasconde /home)
+# RewriteCond %{REQUEST_URI} ^/home$
+# RewriteRule ^home$ / [R=301,L]
+
+# # Rimuove .php dagli URL anche nei redirect
+# RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^?\s]+)\.php
+# RewriteRule ^(.+)\.php$ /$1 [R=301,L]
+
+# # Permette di accedere ai file normalmente se richiesti direttamente
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteCond %{REQUEST_FILENAME}\.php -f
+# RewriteRule ^(.+)$ $1.php [L]
+
+
+# Protegge file sensibili
+<FilesMatch "^(\.htaccess|config\.php|db\.php)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
