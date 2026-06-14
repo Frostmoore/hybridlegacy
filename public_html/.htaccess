@@ -13,3 +13,18 @@
     Order allow,deny
     Deny from all
 </Files>
+
+<Files "*.ndjson">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "*.sql">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "*.ini">
+    Order allow,deny
+    Deny from all
+</Files>

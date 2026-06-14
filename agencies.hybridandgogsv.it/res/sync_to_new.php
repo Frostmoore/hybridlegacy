@@ -32,6 +32,12 @@ if (!function_exists('sync_to_new')) {
         if (SYNC_SECRET === '' || SYNC_SECRET === 'IMPOSTA_QUI_LO_STESSO_SECRET_DEL_NUOVO_SERVER') {
             return; // non configurato → no-op
         }
+        // Non rispecchiare le agenzie già migrate a v2: lì il nuovo server è
+        // autorevole. Best-effort: se non si determina la versione si invia
+        // comunque, e il nuovo server fa da guardia finale (scarta i v2).
+        if (sync_agency_is_v2($entity, $data)) {
+            return;
+        }
         $payload = json_encode(['entity' => $entity, 'data' => $data], JSON_UNESCAPED_UNICODE);
         $ok = sync_post($payload);
         if (!$ok) {
@@ -61,5 +67,43 @@ if (!function_exists('sync_to_new')) {
             return false;
         }
         return true;
+    }
+
+    /**
+     * True se l'agenzia di destinazione è già su v2 (→ niente sync vecchio→nuovo).
+     * `operatore` e entità ignote non portano contesto agenzia → mai filtrati.
+     * Usa qualunque connessione disponibile ($pdo o $con) sul DB legacy condiviso.
+     */
+    function sync_agency_is_v2(string $entity, array $data): bool
+    {
+        $keys = ['cliente' => 'agenziaid', 'agenzia' => 'id', 'notifica' => 'agenziaid'];
+        if (!isset($keys[$entity])) {
+            return false;
+        }
+        $agId = isset($data[$keys[$entity]]) ? (int) $data[$keys[$entity]] : 0;
+        if ($agId <= 0) {
+            return false;
+        }
+        try {
+            global $pdo, $con;
+            if (isset($pdo) && $pdo instanceof \PDO) {
+                $st = $pdo->prepare('SELECT versione_app FROM agenzie_new WHERE id = ? LIMIT 1');
+                $st->execute([$agId]);
+                $v = $st->fetchColumn();
+                return $v !== false && strtolower((string) $v) === 'v2';
+            }
+            if (isset($con) && $con instanceof \mysqli) {
+                $st = $con->prepare('SELECT versione_app FROM agenzie_new WHERE id = ? LIMIT 1');
+                $st->bind_param('i', $agId);
+                $st->execute();
+                $st->bind_result($v);
+                $found = $st->fetch();
+                $st->close();
+                return $found && strtolower((string) $v) === 'v2';
+            }
+        } catch (\Throwable $e) {
+            // In dubbio si sincronizza (comportamento storico): il nuovo scarta i v2.
+        }
+        return false;
     }
 }

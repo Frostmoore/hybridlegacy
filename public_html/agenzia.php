@@ -84,6 +84,16 @@ $agenzia = $result->fetch_assoc();
                             <small id=" nomeagenziahelp" class="form-text text-muted">Inserisci i colori dell'agenzia separati da un | nel formato 0xff000000</small>
                         </div>
                     </div>
+                    <div class="row spaziata">
+                        <div class="form-group col-md-4">
+                            <label for="versione_app">Versione App</label>
+                            <select class="form-control" id="versione_app" name="versione_app">
+                                <option value="v1" <?= (($agenzia['versione_app'] ?? 'v1') === 'v1') ? 'selected' : ''; ?>>v1 (vecchio server)</option>
+                                <option value="v2" <?= (($agenzia['versione_app'] ?? 'v1') === 'v2') ? 'selected' : ''; ?>>v2 (nuovo server)</option>
+                            </select>
+                            <small class="form-text text-muted">Quando l'agenzia passa a <strong>v2</strong>, il vecchio server smette di rispecchiare i suoi dati verso il nuovo (che diventa autorevole).</small>
+                        </div>
+                    </div>
                     <h2>Step n. 2: Social</h2>
                     <div class="row spaziata">
                         <div class="form-group col-md-4">

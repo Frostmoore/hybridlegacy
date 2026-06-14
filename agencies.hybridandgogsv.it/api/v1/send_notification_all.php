@@ -3,9 +3,6 @@ require_once '../../res/db.php';
 header('Content-Type: application/json');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    file_put_contents('debug_post.log', print_r($_POST, true));
-    file_put_contents('debug_files.log', print_r($_FILES, true));
-
     if (!isset($_POST['agenziaid']) && isset($_REQUEST['agenziaid'])) {
         $_POST = $_REQUEST;
     }

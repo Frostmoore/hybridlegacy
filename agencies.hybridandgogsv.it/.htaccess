@@ -1,0 +1,32 @@
+# Blocca accesso diretto a file sensibili (sync_failed.ndjson, log, dump, .env)
+# Sintassi Apache 2.2 — identica a quella già usata su public_html/.htaccess.
+# NB: riguarda solo file statici; gli endpoint .php delle app NON sono toccati.
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "*.log">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "*.txt">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "*.ndjson">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "*.sql">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "*.ini">
+    Order allow,deny
+    Deny from all
+</Files>
