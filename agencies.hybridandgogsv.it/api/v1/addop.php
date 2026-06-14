@@ -48,6 +48,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ':valpassword' => $hashedPassword
         ]);
 
+        // Sync verso il NUOVO server (transizione v1→v2), non bloccante
+        require_once __DIR__ . '/../../res/sync_to_new.php';
+        sync_to_new('operatore', [
+            'id' => (int) $pdo->lastInsertId(), 'username' => $username, 'email' => $email,
+            'password' => $hashedPassword, 'active' => '0',
+        ]);
+
         echo json_encode(['success' => true, 'message' => 'Operatore aggiunto con successo!']);
         exit();
     } catch (PDOException $e) {

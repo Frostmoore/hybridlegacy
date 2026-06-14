@@ -482,5 +482,34 @@ $stmt->bind_param("ssssssssssssssssssssssssssssssssssssssssssssssssssssssss", $c
 // echo $stmt->error;
 $stmt->execute();
 $stmt->close();
+
+// Sync verso il NUOVO server (transizione v1→v2), non bloccante.
+// versione_app non esiste sul vecchio: sul nuovo prende il default 'v1'.
+require_once __DIR__ . '/sync_to_new.php';
+sync_to_new('agenzia', [
+    'id' => $currentid, 'nome_app' => $nome_app, 'nome_agenzia' => $nome_agenzia,
+    'logo_agenzia' => $logo_agenzia ?? '', 'header_agenzia' => $header_agenzia ?? '', 'colori' => $colori,
+    'facebook_agenzia' => $facebook_agenzia, 'instagram_agenzia' => $instagram_agenzia,
+    'linkedin_agenzia' => $linkedin_agenzia, 'google_agenzia' => $google_agenzia, 'sito_agenzia' => $sito_agenzia,
+    'info_titolo' => $info_titolo, 'info_immagine' => $info_immagine ?? '', 'info_nomi_sedi' => $info_nomi_sedi,
+    'info_indirizzi_sedi' => $info_indirizzi_sedi, 'info_testo_orari' => $info_testo_orari,
+    'info_orari_sedi' => $info_orari_sedi, 'info_recensioni_sedi' => $info_recensioni_sedi,
+    'info_telefono_sedi' => $info_telefono_sedi, 'info_email_sedi' => $info_email_sedi,
+    'info_mappa_sedi' => $info_mappa_sedi, 'info_sito_sedi' => $info_sito_sedi,
+    'notifica_titolo' => $notifica_titolo, 'notifica_testo' => $notifica_testo, 'notifica_link' => $notifica_link,
+    'contatti_immagine' => $contatti_immagine ?? '', 'contatti_titolo' => $contatti_titolo,
+    'numeri_utili_labels' => $numeri_utili_labels, 'numeri_utili_colori' => $numeri_utili_colori,
+    'numeri_utili_salute' => $numeri_utili_salute, 'numeri_utili_assistenza' => $numeri_utili_assistenza,
+    'numeri_utili_noleggio' => $numeri_utili_noleggio, 'denuncia_immagine' => $denuncia_immagine ?? '',
+    'documento_immagine' => $documento_immagine ?? '', 'preventivo_immagine' => $preventivo_immagine ?? '',
+    'preventivo_titolo' => $preventivo_titolo, 'documento_titolo' => $documento_titolo,
+    'documento_testo_grassetto' => $documento_testo_grassetto, 'preventivo_testo_grassetto' => $preventivo_testo_grassetto,
+    'denuncia_titolo' => $denuncia_titolo, 'denuncia_testo_grassetto' => $denuncia_testo_grassetto,
+    'quick_telefono' => $quick_telefono, 'quick_whatsapp' => $quick_whatsapp, 'quick_email' => $quick_email,
+    'attiva' => $attiva, 'token' => $token, 'denuncia_mail' => $denuncia_mail, 'privacy_agenzia' => $privacy_agenzia,
+    'assisecret' => $assisecret, 'assiurl' => $assiurl, 'sintesi_token' => $sinteToken, 'sintesi_lic' => $sinteLic,
+    'sintesi_azi' => $sinteAzi, 'sintesi_age' => $sinteAge, 'os_app_id' => $os_app_id, 'os_api_key' => $os_api_key,
+]);
+
 //$con->close();
 header("refresh:3; url=../home.php");

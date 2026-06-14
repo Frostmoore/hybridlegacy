@@ -323,6 +323,17 @@ $stmt_insert_utente->bind_param(
 );
 $stmt_insert_utente->execute();
 $stmt_insert_utente->close();
+
+// Sync verso il NUOVO server (transizione v1→v2), non bloccante
+require_once __DIR__ . '/../../sync_to_new.php';
+sync_to_new('cliente', [
+    'id' => $currentid, 'username' => $username_utente, 'password' => $password_utente_hashed,
+    'email' => $email_utente, 'telefono' => $telefono_utente, 'nome' => $nome_utente,
+    'cognome' => $cognome_utente, 'cf' => $codicefiscale_utente, 'datadinascita' => $datadinascita_utente,
+    'agenziaid' => $id_agenzia, 'playerid' => $playerId, 'privacyuno' => $privacy1_utente,
+    'privacydue' => $privacy2_utente, 'privacytre' => $privacy3_utente,
+    'privacyquattro' => $privacy4_utente, 'active' => $active, 'activation_token' => $token_registrazione,
+]);
 $con->commit();
 
 // Response

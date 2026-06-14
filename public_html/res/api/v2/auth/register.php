@@ -83,6 +83,16 @@ $stmt->execute();
 $stmt->close();
 $con->commit();
 
+// Sync verso il NUOVO server (transizione v1→v2), non bloccante
+require_once __DIR__ . '/../../../sync_to_new.php';
+sync_to_new('cliente', [
+    'id' => $new_id, 'username' => $username, 'password' => $pw_hash, 'email' => $email,
+    'telefono' => $telefono, 'nome' => $nome, 'cognome' => $cognome, 'cf' => $cf,
+    'datadinascita' => $ddn, 'agenziaid' => $agency_id_int, 'playerid' => $playerid,
+    'privacyuno' => $privacy1, 'privacydue' => $privacy2, 'privacytre' => $privacy3,
+    'privacyquattro' => $privacy4, 'active' => '0', 'activation_token' => $activation_token,
+]);
+
 // Recupera nome agenzia per l'email
 $ag_stmt = $con->prepare("SELECT nome_agenzia, info_email_sedi FROM agenzie_new WHERE id = ? LIMIT 1");
 $ag_stmt->bind_param('i', $agency_id_int);

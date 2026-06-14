@@ -116,6 +116,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ':valagid' => $agid
         ]);
 
+        // Sync verso il NUOVO server (transizione v1→v2), non bloccante
+        require_once __DIR__ . '/../../res/sync_to_new.php';
+        sync_to_new('notifica', [
+            'id' => (int) $pdo->lastInsertId(), 'titolo' => $titolo, 'contenuto' => $testo,
+            'immagine' => $media, 'destinatari' => $destinatari, 'link' => $link,
+            'testolink' => $testolink, 'dataora' => date('Y-m-d H:i:s'), 'agenziaid' => $agid,
+        ]);
+
         // --- NUOVA LOGICA: Salva SOLO su notifiche_generali ---
         $sqlGenerali = "INSERT INTO notifiche_generali 
             (notifica_titolo, notifica_testo, notifica_link, notifica_immagine, notifica_scadenza, notifica_agid) 

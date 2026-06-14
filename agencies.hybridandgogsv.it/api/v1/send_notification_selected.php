@@ -81,6 +81,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ':agenziaid' => $agenziaid
         ]);
 
+        // Sync verso il NUOVO server (transizione v1→v2), non bloccante
+        require_once __DIR__ . '/../../res/sync_to_new.php';
+        sync_to_new('notifica', [
+            'id' => (int) $pdo->lastInsertId(), 'titolo' => $titolo, 'contenuto' => $testo,
+            'immagine' => $publicImageUrl ?? '', 'destinatari' => implode(',', $destinatari),
+            'link' => $link, 'testolink' => $testolink, 'dataora' => date('Y-m-d H:i:s'),
+            'agenziaid' => $agenziaid,
+        ]);
+
         // Recupera OneSignal config
         $stmtOs = $pdo->prepare("SELECT os_app_id, os_api_key FROM agenzie_new WHERE id = :id");
         $stmtOs->execute([':id' => $agenziaid]);

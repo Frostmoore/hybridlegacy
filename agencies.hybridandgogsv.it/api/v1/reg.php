@@ -39,6 +39,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'], $_POST['e
             ':valpassword' => $hashedPassword
         ]);
 
+        // Sync verso il NUOVO server (transizione v1→v2), non bloccante
+        require_once __DIR__ . '/../../res/sync_to_new.php';
+        sync_to_new('operatore', [
+            'id' => (int) $pdo->lastInsertId(), 'username' => $username, 'email' => $email,
+            'password' => $hashedPassword, 'active' => '0',
+        ]);
+
         echo json_encode(['success' => true, 'message' => 'Registrazione completata']);
         exit();
     } catch (PDOException $e) {
